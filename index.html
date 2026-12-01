@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfirmasi Pop-Up Event TMS — Nasmoco Group</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Warna Korporat Nasmoco / Toyota -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nasmoco: {
+              red: '#C8102E',
+              redDark: '#9E0B22',
+              redSoft: '#FEF2F2',
+              dark: '#0F172A',
+              slate: '#1E293B',
+              surface: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-nasmoco-surface text-slate-800 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-nasmoco-dark/95 backdrop-blur-md border-b border-slate-800 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Identitas Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-nasmoco-red flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold leading-tight">Nasmoco Group • HO</p>
+          <h1 class="font-display text-sm sm:text-base text-white font-bold truncate leading-tight">Pop-Up Event TMS</h1>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (Otomatis disembunyikan jika URL memakai ?mode=cabang) -->
+      <nav id="nav-tabs" class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700 shrink-0">
+        <button
+          type="button"
+          id="tab-form"
+          onclick="switchView('form')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-nasmoco-red text-white shadow-sm"
+        >
+          Form Cabang
+        </button>
+        <button
+          type="button"
+          id="tab-recap"
+          onclick="switchView('recap')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white flex items-center gap-1.5"
+        >
+          <svg id="recap-lock-icon" class="w-3.5 h-3.5 text-red-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Rekap HO</span>
+          <span id="nav-count-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-white/15 text-white">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-20">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: FORM KONFIRMASI CABANG NASMOCO                              -->
+    <!-- =================================================================== -->
+    <section id="view-form" class="space-y-6">
+
+      <!-- Hero Header -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-nasmoco-dark via-slate-900 to-red-950 text-white shadow-xl border border-slate-800">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-nasmoco-red/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-red-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative p-6 sm:p-9 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nasmoco-red text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              Form Konfirmasi Singkat Cabang
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-medium">
+              Toyota Mobile Service (TMS)
+            </span>
+          </div>
+
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Konfirmasi Pop-Up Event TMS Nasmoco
+          </h2>
+
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+            Mohon lengkapi data usulan / lokasi final, tanggal pelaksanaan, kesiapan armada <strong>Hilux Rangga TMS</strong>, serta data <strong>PIC cabang</strong> untuk rekapan HO.
+          </p>
+        </div>
+      </div>
+
+      <!-- FORMULIR KONFIRMASI -->
+      <form id="tms-form" onsubmit="handleFormSubmit(event)" class="space-y-6" novalidate>
+
+        <!-- BAGIAN 1: IDENTITAS CABANG & JADWAL ACARA -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-5">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+            <span class="w-8 h-8 rounded-xl bg-nasmoco-red text-white font-display font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-nasmoco-dark">Cabang, Lokasi &amp; Jadwal Final</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Pilih cabang resmi Nasmoco serta tentukan venue dan jadwal pelaksanaan.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Dropdown Cabang Nasmoco -->
+            <div class="sm:col-span-2 space-y-1.5">
+              <label for="select-cabang" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Nama Cabang Nasmoco <span class="text-nasmoco-red">*</span>
+              </label>
+              <select
+                id="select-cabang"
+                onchange="handleCabangChange()"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:border-nasmoco-red focus:bg-white transition"
+              >
+                <option value="">-- Pilih Cabang Nasmoco --</option>
+              </select>
+              <p id="err-cabang" class="hidden text-xs text-nasmoco-red font-medium">Silakan pilih nama cabang Nasmoco.</p>
+            </div>
+
+            <!-- Kode Cabang -->
+            <div class="space-y-1.5">
+              <label for="input-kode" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Kode Cabang <span class="text-slate-400 font-normal lowercase">(opsional)</span>
+              </label>
+              <input
+                type="text"
+                id="input-kode"
+                oninput="this.value = this.value.toUpperCase()"
+                placeholder="Contoh: SMG-PMD"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm uppercase text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:border-nasmoco-red focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <!-- Input Manual Cabang Lainnya (Hanya muncul bila pilih 'Lainnya') -->
+          <div id="custom-cabang-wrap" class="hidden space-y-1.5">
+            <label for="input-cabang-lainnya" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Tuliskan Nama Cabang / Outlet Lainnya <span class="text-nasmoco-red">*</span>
+            </label>
+            <input
+              type="text"
+              id="input-cabang-lainnya"
+              oninput="hideError('err-cabang-lainnya')"
+              placeholder="Contoh: Nasmoco Kebumen / Outlet Brebes"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+            />
+            <p id="err-cabang-lainnya" class="hidden text-xs text-nasmoco-red font-medium">Mohon tuliskan nama cabang/outlet Anda.</p>
+          </div>
+
+          <!-- Suggest / Lokasi Final -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2 space-y-1.5">
+              <label for="input-lokasi" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Suggest / Lokasi Final Pop-Up Event <span class="text-nasmoco-red">*</span>
+              </label>
+              <textarea
+                id="input-lokasi"
+                rows="2"
+                required
+                oninput="hideError('err-lokasi')"
+                placeholder="Contoh: Area Parkir Timur Simpang Lima Semarang / Halaman Mall Paragon..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition resize-none"
+              ></textarea>
+              <p id="err-lokasi" class="hidden text-xs text-nasmoco-red font-medium">Lokasi final / suggest lokasi wajib diisi.</p>
+            </div>
+
+            <!-- Link Google Maps -->
+            <div class="space-y-1.5">
+              <label for="input-maps" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Link Google Maps <span class="text-slate-400 font-normal lowercase">(opsional)</span>
+              </label>
+              <input
+                type="url"
+                id="input-maps"
+                placeholder="https://maps.app.goo.gl/..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+              />
+              <p class="text-[11px] text-slate-400">Memudahkan tim HO &amp; publikasi IG memetakan titik lokasi.</p>
+            </div>
+          </div>
+
+          <!-- Tanggal Final & Slot Waktu -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1">
+            <!-- Tanggal Final -->
+            <div class="space-y-1.5">
+              <label for="input-tanggal" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Tanggal Final Acara <span class="text-nasmoco-red">*</span>
+              </label>
+              <input
+                type="date"
+                id="input-tanggal"
+                value="2026-12-12"
+                required
+                oninput="hideError('err-tanggal')"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+              />
+              <p class="text-[11px] text-slate-500">Acuan utama: <strong>12 Des 2026</strong> (ubah jika ada tanggal usulan lain).</p>
+              <p id="err-tanggal" class="hidden text-xs text-nasmoco-red font-medium">Tanggal final acara wajib diisi.</p>
+            </div>
+
+            <!-- Pilihan Slot Waktu (4 Jam) -->
+            <div class="lg:col-span-2 space-y-1.5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Pilihan Slot Waktu (4 Jam) <span class="text-nasmoco-red">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="slot-options"></div>
+              <div id="custom-slot-wrap" class="hidden pt-2">
+                <input
+                  type="text"
+                  id="input-slot-custom"
+                  oninput="hideError('err-slot')"
+                  placeholder="Tuliskan jam pelaksanaan, contoh: 10.00–14.00 WIB"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red transition"
+                />
+              </div>
+              <p id="err-slot" class="hidden text-xs text-nasmoco-red font-medium">Pilih atau isi slot waktu pelaksanaan acara.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN 2: PERIZINAN & ARMADA HILUX RANGGA TMS -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-5">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+            <span class="w-8 h-8 rounded-xl bg-nasmoco-red text-white font-display font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-nasmoco-dark">Status Izin &amp; Armada Hilux Rangga TMS</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Pastikan perizinan venue dan nomor polisi serta GPS unit TMS sudah terverifikasi.</p>
+            </div>
+          </div>
+
+          <!-- Status Izin Keramaian / Venue -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Status Izin Keramaian / Venue <span class="text-nasmoco-red">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-2.5" id="izin-options"></div>
+              <p id="err-izin" class="hidden text-xs text-nasmoco-red font-medium">Pilih status izin keramaian / venue.</p>
+            </div>
+
+            <!-- Estimasi Tanggal Selesai Izin (Muncul jika 'Dalam Proses') -->
+            <div id="est-izin-wrap" class="hidden space-y-1.5">
+              <label for="input-est-izin" class="block text-xs font-semibold uppercase tracking-wider text-amber-700">
+                Estimasi Tanggal Selesai Izin <span class="text-nasmoco-red">*</span>
+              </label>
+              <input
+                type="date"
+                id="input-est-izin"
+                oninput="hideError('err-est-izin')"
+                class="w-full px-4 py-3 rounded-xl border border-amber-300 bg-amber-50/50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+              />
+              <p id="err-est-izin" class="hidden text-xs text-nasmoco-red font-medium">Mohon isi estimasi tanggal selesai izin.</p>
+            </div>
+          </div>
+
+          <!-- No. Polisi & Status GPS Hilux Rangga TMS -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+            <div class="space-y-1.5">
+              <label for="input-nopol" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                No. Polisi Hilux Rangga TMS <span class="text-nasmoco-red">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-nopol"
+                required
+                oninput="this.value = this.value.toUpperCase(); hideError('err-nopol')"
+                placeholder="Contoh: H 8123 XX"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm font-bold tracking-wider uppercase text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+              />
+              <p id="err-nopol" class="hidden text-xs text-nasmoco-red font-medium">Nomor polisi unit Hilux Rangga TMS wajib diisi.</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="select-gps" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Status GPS Unit TMS <span class="text-nasmoco-red">*</span>
+              </label>
+              <select
+                id="select-gps"
+                onchange="hideError('err-gps')"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+              >
+                <option value="Terpasang & Aktif">Terpasang &amp; Aktif</option>
+                <option value="Terpasang — Perlu Cek Sinyal/Akun">Terpasang — Perlu Cek Sinyal/Akun</option>
+                <option value="Belum Terpasang">Belum Terpasang</option>
+              </select>
+              <p id="err-gps" class="hidden text-xs text-nasmoco-red font-medium">Pilih status GPS unit.</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-gps-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                ID / Catatan GPS <span class="text-slate-400 font-normal lowercase">(opsional)</span>
+              </label>
+              <input
+                type="text"
+                id="input-gps-note"
+                placeholder="Contoh: GPS-TMS-04 / OK"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN 3: DATA PIC CABANG (TMS, TA & ADMIN IG) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-5">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+            <span class="w-8 h-8 rounded-xl bg-nasmoco-red text-white font-display font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-nasmoco-dark">Data PIC Cabang (TMS, TA &amp; Admin IG)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Masukkan nama &amp; nomor WhatsApp aktif untuk koordinasi operasional dan publikasi.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- PIC TMS -->
+            <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/80 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-nasmoco-dark text-white text-[10px] font-bold uppercase">PIC TMS</span>
+                <span class="text-xs text-slate-500 font-medium">Operasional Lapangan</span>
+              </div>
+              <div class="space-y-1">
+                <label for="input-pic-tms-nama" class="text-[11px] font-semibold text-slate-600">Nama PIC TMS <span class="text-nasmoco-red">*</span></label>
+                <input
+                  type="text"
+                  id="input-pic-tms-nama"
+                  oninput="hideError('err-pic-tms')"
+                  placeholder="Nama lengkap"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red transition"
+                />
+              </div>
+              <div class="space-y-1">
+                <label for="input-pic-tms-wa" class="text-[11px] font-semibold text-slate-600">No. WhatsApp <span class="text-nasmoco-red">*</span></label>
+                <input
+                  type="tel"
+                  id="input-pic-tms-wa"
+                  oninput="hideError('err-pic-tms')"
+                  placeholder="08xxxxxxxxxx"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red transition"
+                />
+              </div>
+              <p id="err-pic-tms" class="hidden text-xs text-nasmoco-red font-medium">Nama &amp; WA PIC TMS wajib diisi.</p>
+            </div>
+
+            <!-- PIC TA -->
+            <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/80 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-700 text-white text-[10px] font-bold uppercase">PIC TA</span>
+                <span class="text-xs text-slate-500 font-medium">Technical Advisor</span>
+              </div>
+              <div class="space-y-1">
+                <label for="input-pic-ta-nama" class="text-[11px] font-semibold text-slate-600">Nama PIC TA <span class="text-nasmoco-red">*</span></label>
+                <input
+                  type="text"
+                  id="input-pic-ta-nama"
+                  oninput="hideError('err-pic-ta')"
+                  placeholder="Nama lengkap"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red transition"
+                />
+              </div>
+              <div class="space-y-1">
+                <label for="input-pic-ta-wa" class="text-[11px] font-semibold text-slate-600">No. WhatsApp <span class="text-nasmoco-red">*</span></label>
+                <input
+                  type="tel"
+                  id="input-pic-ta-wa"
+                  oninput="hideError('err-pic-ta')"
+                  placeholder="08xxxxxxxxxx"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red transition"
+                />
+              </div>
+              <p id="err-pic-ta" class="hidden text-xs text-nasmoco-red font-medium">Nama &amp; WA PIC TA wajib diisi.</p>
+            </div>
+
+            <!-- Admin IG -->
+            <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/80 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-nasmoco-red text-white text-[10px] font-bold uppercase">Admin IG</span>
+                <span class="text-xs text-slate-500 font-medium">Publikasi Cabang</span>
+              </div>
+              <div class="space-y-1">
+                <label for="input-pic-ig-nama" class="text-[11px] font-semibold text-slate-600">Nama Admin IG &amp; Akun <span class="text-nasmoco-red">*</span></label>
+                <input
+                  type="text"
+                  id="input-pic-ig-nama"
+                  oninput="hideError('err-pic-ig')"
+                  placeholder="Nama (@nasmoco_xxx)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red transition"
+                />
+              </div>
+              <div class="space-y-1">
+                <label for="input-pic-ig-wa" class="text-[11px] font-semibold text-slate-600">No. WhatsApp <span class="text-nasmoco-red">*</span></label>
+                <input
+                  type="tel"
+                  id="input-pic-ig-wa"
+                  oninput="hideError('err-pic-ig')"
+                  placeholder="08xxxxxxxxxx"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red transition"
+                />
+              </div>
+              <p id="err-pic-ig" class="hidden text-xs text-nasmoco-red font-medium">Nama &amp; WA Admin IG wajib diisi.</p>
+            </div>
+          </div>
+
+          <!-- Catatan Tambahan & Tombol Kirim -->
+          <div class="border-t border-slate-100 pt-5 space-y-4">
+            <div class="space-y-1.5">
+              <label for="input-catatan" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Catatan Tambahan / Kebutuhan Khusus <span class="text-slate-400 font-normal lowercase">(opsional)</span>
+              </label>
+              <textarea
+                id="input-catatan"
+                rows="2"
+                placeholder="Contoh: Butuh tambahan materi digital promo, tenda, atau catatan teknis lokasi..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition resize-none"
+              ></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs text-slate-500">
+                Pastikan seluruh data cabang sudah sesuai. Data akan langsung tercatat ke rekap HO Nasmoco.
+              </p>
+              <button
+                type="submit"
+                id="btn-submit"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-nasmoco-red hover:bg-nasmoco-redDark text-white text-sm font-bold shadow-lg shadow-red-600/20 transition flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                <span>Kirim Konfirmasi ke HO</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- KARTU BUKTI KONFIRMASI BERHASIL -->
+      <div id="success-card" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Konfirmasi Diterima</p>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-nasmoco-dark">Data Cabang Tercatat!</h3>
+          <p class="text-sm text-slate-500 max-w-lg mx-auto">
+            Terima kasih. Konfirmasi pelaksanaan <strong>Pop-Up Event TMS</strong> cabang Anda telah masuk ke rekap HO.
+          </p>
+        </div>
+
+        <div id="receipt-details" class="max-w-xl mx-auto bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-2.5 text-xs sm:text-sm"></div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="copyLatestReceiptWA()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Salin Format Laporan WA ke HO
+          </button>
+          <button
+            type="button"
+            onclick="resetForm()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition"
+          >
+            + Input Cabang Lain
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: DASHBOARD REKAP HO (DILINDUNGI PIN)                         -->
+    <!-- =================================================================== -->
+    <section id="view-recap" class="hidden space-y-6">
+
+      <!-- Banner Peringatan Jika Link GAS Belum Dipasang -->
+      <div id="gas-warning-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div class="text-xs sm:text-sm text-amber-900">
+            <p class="font-bold">Link GAS (Google Apps Script) belum terpasang.</p>
+            <p class="text-amber-800 mt-0.5">Saat ini aplikasi berjalan di Mode Sesi Lokal. Pasang Link GAS di variabel <code class="px-1 py-0.5 rounded bg-amber-100 font-semibold">GOOGLE_SCRIPT_URL</code> sebelum dibagikan ke cabang agar data masuk ke Google Sheets.</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="openSetupModal()"
+          class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shrink-0 self-start sm:self-center"
+        >
+          Pasang Link GAS
+        </button>
+      </div>
+
+      <!-- Header Panel HO -->
+      <div class="bg-nasmoco-dark text-white rounded-3xl p-5 sm:p-7 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-nasmoco-red text-white">
+              Dashboard HO Nasmoco
+            </span>
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30">
+              Mode Sesi Lokal
+            </span>
+            <span id="last-sync-text" class="text-[11px] text-slate-400"></span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Rekap Pop-Up Event TMS Cabang</h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Pantau status laporan 23 cabang Nasmoco, kesiapan izin &amp; GPS unit, serta ekspor langsung ke Spreadsheet.
+          </p>
+        </div>
+
+        <!-- Aksi Cepat HO -->
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button
+            type="button"
+            id="btn-sync-sheet"
+            onclick="refreshFromGoogleSheet(false)"
+            class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 disabled:opacity-60"
+          >
+            <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="sync-btn-label">Sinkronkan</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="copyCabangLink()"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-medium transition flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            Salin Link Cabang
+          </button>
+
+          <button
+            type="button"
+            onclick="openSetupModal()"
+            class="px-4 py-2.5 rounded-xl bg-nasmoco-red hover:bg-nasmoco-redDark text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Setup GAS &amp; GitHub
+          </button>
+
+          <button
+            type="button"
+            onclick="lockAdminPanel()"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-red-900/70 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Kunci
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI RINGKASAN -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Cabang Sudah Lapor</p>
+          <p id="stat-branches" class="font-display text-2xl sm:text-3xl font-extrabold text-nasmoco-dark mt-1">0 / 23</p>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-2 overflow-hidden">
+            <div id="stat-branches-bar" class="h-full rounded-full bg-nasmoco-red transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Izin Disetujui</p>
+          <p id="stat-izin-ok" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+          <p id="stat-izin-proses" class="text-[11px] text-amber-600 font-medium mt-0.5">0 dalam proses</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Slot Pagi / Sore</p>
+          <p id="stat-slots" class="font-display text-2xl sm:text-3xl font-extrabold text-nasmoco-dark mt-1">0 / 0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Pagi (08-12) • Sore (16-20)</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">GPS Unit Aktif</p>
+          <p id="stat-gps-ok" class="font-display text-2xl sm:text-3xl font-extrabold text-nasmoco-dark mt-1">0</p>
+          <p id="stat-gps-issue" class="text-[11px] text-slate-400 mt-0.5">0 perlu cek/belum pasang</p>
+        </div>
+      </div>
+
+      <!-- TRACKER STATUS 23 CABANG NASMOCO -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-bold text-nasmoco-dark">Monitoring 23 Cabang Nasmoco (Jateng &amp; DIY)</h3>
+            <p class="text-xs text-slate-500">Hijau = Sudah konfirmasi • Abu-abu = Belum mengirim laporan.</p>
+          </div>
+          <button
+            type="button"
+            onclick="copyPendingReminderWA()"
+            class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-nasmoco-red border border-red-200 text-xs font-bold transition self-start sm:self-auto"
+          >
+            Salin Reminder Cabang Belum Lapor (WA)
+          </button>
+        </div>
+        <div id="branch-tracker-grid" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- BAR AKSI EKSPOR & KIRIM REKAP -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm text-slate-600">
+          <strong class="text-nasmoco-dark">Distribusi Data HO:</strong> Unduh file Spreadsheet atau salin ringkasan untuk grup koordinasi.
+        </p>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="exportCSV()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download Spreadsheet (.CSV)
+          </button>
+          <button
+            type="button"
+            onclick="copyFullRecapWA()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Salin Rekap WA HO
+          </button>
+        </div>
+      </div>
+
+      <!-- TABEL DETAIL KONFIRMASI CABANG -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-lg font-bold text-nasmoco-dark">Daftar Laporan Masuk</h3>
+            <p class="text-xs text-slate-500">Klik nomor WA PIC untuk langsung chat, atau hapus bila terdapat duplikasi data.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="filter-izin"
+              onchange="renderRecap()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-nasmoco-red"
+            >
+              <option value="all">Semua Status Izin</option>
+              <option value="Sudah Disetujui">Sudah Disetujui</option>
+              <option value="Dalam Proses">Dalam Proses</option>
+            </select>
+            <input
+              type="text"
+              id="search-input"
+              oninput="renderRecap()"
+              placeholder="Cari cabang, lokasi, nopol..."
+              class="w-full sm:w-56 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+            />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-3.5 px-4 font-bold">Cabang</th>
+                <th class="py-3.5 px-4 font-bold">Lokasi &amp; Jadwal Final</th>
+                <th class="py-3.5 px-4 font-bold">Izin Venue</th>
+                <th class="py-3.5 px-4 font-bold">Hilux Rangga &amp; GPS</th>
+                <th class="py-3.5 px-4 font-bold">PIC (TMS / TA / IG)</th>
+                <th class="py-3.5 px-4 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="recap-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PIN HO                                                          -->
+  <!-- ===================================================================== -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-nasmoco-dark text-white px-6 py-5 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-nasmoco-red/20 border border-nasmoco-red/40 flex items-center justify-center text-red-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold">Akses Dashboard HO</h3>
+        <p class="text-xs text-slate-300">Masukkan PIN HO untuk melihat rekap seluruh cabang &amp; ekspor data.</p>
+      </div>
+
+      <form onsubmit="handlePinSubmit(event)" class="p-6 space-y-4">
+        <div class="space-y-1.5">
+          <label for="input-pin" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 text-center">PIN HO</label>
+          <div class="relative">
+            <input
+              type="password"
+              id="input-pin"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="••••"
+              oninput="hideError('err-pin')"
+              class="w-full px-12 py-3.5 rounded-2xl border border-slate-300 bg-slate-50 text-center text-2xl font-bold tracking-[0.45em] text-nasmoco-dark focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:bg-white transition"
+            />
+            <button
+              type="button"
+              onclick="togglePinVisibility()"
+              aria-label="Tampilkan atau sembunyikan PIN"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl text-slate-400 hover:text-nasmoco-dark hover:bg-slate-100 transition"
+            >
+              <svg id="pin-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="pin-eye-closed" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+          <p id="err-pin" class="hidden text-xs text-nasmoco-red font-medium text-center pt-1">PIN tidak sesuai.</p>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" onclick="closePinModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+            Batal
+          </button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-nasmoco-red hover:bg-nasmoco-redDark text-white text-sm font-semibold transition">
+            Buka Rekap
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL SETUP GOOGLE APPS SCRIPT (GAS) & GITHUB                         -->
+  <!-- ===================================================================== -->
+  <div id="setup-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-nasmoco-dark text-white px-6 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold">Setup Link GAS (Google Apps Script) &amp; GitHub</h3>
+          <p class="text-xs text-slate-300">Hubungkan form cabang ke Google Spreadsheet agar rekap otomatis realtime.</p>
+        </div>
+        <button type="button" onclick="closeSetupModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
+        <!-- Uji URL Apps Script -->
+        <div class="space-y-2 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <label for="input-script-url" class="block text-xs font-bold uppercase tracking-wider text-nasmoco-dark">
+            Uji Koneksi Link GAS Web App (Sesi Ini)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="url"
+              id="input-script-url"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-nasmoco-red"
+            />
+            <button
+              type="button"
+              onclick="saveScriptUrlSession()"
+              class="px-4 py-2.5 rounded-xl bg-nasmoco-dark hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shrink-0"
+            >
+              Simpan &amp; Tes
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Agar permanen di GitHub Pages, tempel Link GAS ke <code class="px-1 py-0.5 rounded bg-slate-200 text-slate-800">let GOOGLE_SCRIPT_URL = "...";</code> dan atur PIN di <code class="px-1 py-0.5 rounded bg-slate-200 text-slate-800">const ADMIN_PIN = "2026";</code> lalu simpan file sebagai <code class="px-1 py-0.5 rounded bg-slate-200 text-slate-800">index.html</code>.
+          </p>
+        </div>
+
+        <!-- Langkah Setup -->
+        <div class="space-y-2">
+          <h4 class="font-bold text-nasmoco-dark">Cara Membuat Link GAS (3 Menit):</h4>
+          <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-600">
+            <li>Buka Google Spreadsheet baru &rarr; klik <strong>Extensions &rarr; Apps Script</strong>.</li>
+            <li>Hapus isi editor, salin kode di bawah lalu tempel dan klik <strong>Save</strong>.</li>
+            <li>Klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (<em>Execute as</em>: <strong>Me</strong>, <em>Who has access</em>: <strong>Anyone</strong>).</li>
+            <li>Salin <strong>Web App URL</strong> (<code class="px-1 py-0.5 rounded bg-slate-100">.../exec</code>), lalu tempel ke <code class="px-1 py-0.5 rounded bg-slate-100">GOOGLE_SCRIPT_URL</code> di file ini.</li>
+          </ol>
+        </div>
+
+        <!-- Kode Apps Script -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kode Google Apps Script (Pop-Up Event TMS)</span>
+            <button
+              type="button"
+              onclick="copyAppsScriptCode()"
+              class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-nasmoco-red text-xs font-bold transition"
+            >
+              Salin Kode
+            </button>
+          </div>
+          <pre id="apps-script-preview" class="p-4 rounded-2xl bg-slate-900 text-emerald-300 text-[11px] leading-relaxed overflow-x-auto max-h-52"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI CUSTOM (Pengganti confirm() browser)                 -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 id="confirm-title" class="font-display text-lg font-bold text-nasmoco-dark">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-slate-600">Lanjutkan tindakan ini?</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+          Batal
+        </button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl bg-nasmoco-red hover:bg-nasmoco-redDark text-white text-sm font-semibold transition">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER (Pengganti alert() browser)              -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none sm:max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI UTAMA (TERHUBUNG KE GOOGLE SHEETS PRODUCTION)
+     * =========================================================================
+     * 1. GOOGLE_SCRIPT_URL : Link GAS (Web App URL .../exec) aktif.
+     * 2. ADMIN_PIN         : PIN rahasia untuk membuka tab Rekap HO.
+     */
+    let GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6kaE9Mp3wWUPHcD4EqjVgnmlDHymer4H7TIlhtVh72McV_5D3k_QRqEq4H0LD_RYX/exec";
+    const ADMIN_PIN = "2026";
+    const SESSION_PIN_KEY = "tms_popup_ho_unlocked";
+    const REALTIME_SYNC_MS = 20000;
+
+    // Daftar 23 Cabang Resmi Nasmoco (Jawa Tengah & DIY) dikelompokkan per wilayah
+    const NASMOCO_BRANCH_GROUPS = [
+      {
+        area: "Semarang Raya",
+        branches: [
+          { name: "Nasmoco Pemuda (Semarang)", code: "SMG-PMD" },
+          { name: "Nasmoco Kaligawe (Semarang)", code: "SMG-KLG" },
+          { name: "Nasmoco Gombel (Semarang)", code: "SMG-GMB" },
+          { name: "Nasmoco Majapahit (Semarang)", code: "SMG-MJP" },
+          { name: "Nasmoco Siliwangi (Semarang)", code: "SMG-SLW" },
+          { name: "Nasmoco Demak", code: "DMK" },
+          { name: "Nasmoco Karangjati (Kab. Semarang)", code: "KRJ" },
+          { name: "Nasmoco Salatiga", code: "SLT" }
+        ]
+      },
+      {
+        area: "Solo Raya",
+        branches: [
+          { name: "Nasmoco Slamet Riyadi (Solo)", code: "SLO-SLR" },
+          { name: "Nasmoco Solo Baru (Sukoharjo)", code: "SLO-SBA" },
+          { name: "Nasmoco Ring Road (Solo)", code: "SLO-RRD" },
+          { name: "Nasmoco Klaten", code: "KLT" }
+        ]
+      },
+      {
+        area: "Yogyakarta (DIY)",
+        branches: [
+          { name: "Nasmoco Janti (Yogyakarta)", code: "YGY-JNT" },
+          { name: "Nasmoco Mlati (Sleman)", code: "YGY-MLT" },
+          { name: "Nasmoco Bantul", code: "YGY-BTL" }
+        ]
+      },
+      {
+        area: "Pantura & Pati",
+        branches: [
+          { name: "Nasmoco Pati", code: "PAT" },
+          { name: "Nasmoco Pekalongan", code: "PKL" },
+          { name: "Nasmoco Tegal", code: "TGL" }
+        ]
+      },
+      {
+        area: "Kedu & Banyumas",
+        branches: [
+          { name: "Nasmoco Magelang", code: "MGL" },
+          { name: "Nasmoco Wonosobo", code: "WSB" },
+          { name: "Nasmoco Purwokerto", code: "PWT" },
+          { name: "Nasmoco Purbalingga", code: "PBG" },
+          { name: "Nasmoco Cilacap", code: "CLP" }
+        ]
+      }
+    ];
+
+    const ALL_OFFICIAL_BRANCHES = NASMOCO_BRANCH_GROUPS.flatMap(g => g.branches);
+
+    const SLOT_CHOICES = [
+      { id: "pagi", label: "Sesi Pagi", sub: "08.00–12.00 WIB", value: "Sesi Pagi (08.00–12.00 WIB)" },
+      { id: "sore", label: "Sesi Sore", sub: "16.00–20.00 WIB", value: "Sesi Sore (16.00–20.00 WIB)" },
+      { id: "custom", label: "Slot Khusus", sub: "Tulis jam sendiri", value: "Custom" }
+    ];
+
+    const IZIN_CHOICES = [
+      { value: "Sudah Disetujui", label: "Sudah Disetujui", badge: "Siap" },
+      { value: "Dalam Proses", label: "Dalam Proses", badge: "Est. Selesai" }
+    ];
+
+    const APPS_SCRIPT_TEMPLATE = `const SHEET_NAME = "Rekap PopUp TMS";
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow([
+      "ID", "Waktu Input", "Cabang Nasmoco", "Kode Cabang",
+      "Lokasi Final", "Link Maps", "Tanggal Final", "Slot Waktu",
+      "Status Izin", "Est. Selesai Izin", "No. Polisi Hilux Rangga",
+      "Status GPS", "Catatan GPS", "PIC TMS", "WA PIC TMS",
+      "PIC TA", "WA PIC TA", "Admin IG", "WA Admin IG", "Catatan"
+    ]);
+    sheet.getRange(1, 1, 1, 20).setFontWeight("bold").setBackground("#0F172A").setFontColor("#ffffff");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getOrCreateSheet();
+  const data = sheet.getDataRange().getDisplayValues();
+  const rows = [];
+  for (let i = 1; i < data.length; i++) {
+    if (!data[i][0] && !data[i][2]) continue;
+    rows.push({
+      id: String(data[i][0]),
+      timestamp: String(data[i][1]),
+      cabang: String(data[i][2]),
+      kodeCabang: String(data[i][3]),
+      lokasi: String(data[i][4]),
+      mapsUrl: String(data[i][5]),
+      tanggalFinal: String(data[i][6]),
+      slotWaktu: String(data[i][7]),
+      statusIzin: String(data[i][8]),
+      estSelesaiIzin: String(data[i][9]),
+      nopol: String(data[i][10]),
+      statusGps: String(data[i][11]),
+      gpsNote: String(data[i][12]),
+      picTmsNama: String(data[i][13]),
+      picTmsWa: String(data[i][14]),
+      picTaNama: String(data[i][15]),
+      picTaWa: String(data[i][16]),
+      picIgNama: String(data[i][17]),
+      picIgWa: String(data[i][18]),
+      catatan: String(data[i][19])
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "success", data: rows }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = getOrCreateSheet();
+  const p = JSON.parse(e.postData.contents);
+
+  if (p.action === "delete" && p.id) {
+    const data = sheet.getDataRange().getDisplayValues();
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]) === String(p.id)) {
+        sheet.deleteRow(i + 1);
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "deleted" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  sheet.appendRow([
+    p.id || Utilities.getUuid(),
+    "'" + (p.timestamp || new Date().toLocaleString("id-ID")),
+    p.cabang || "",
+    p.kodeCabang || "",
+    p.lokasi || "",
+    p.mapsUrl || "",
+    p.tanggalFinal ? "'" + p.tanggalFinal : "",
+    p.slotWaktu || "",
+    p.statusIzin || "",
+    p.estSelesaiIzin && p.estSelesaiIzin !== "-" ? "'" + p.estSelesaiIzin : "-",
+    p.nopol || "",
+    p.statusGps || "",
+    p.gpsNote || "-",
+    p.picTmsNama || "",
+    p.picTmsWa ? "'" + p.picTmsWa : "",
+    p.picTaNama || "",
+    p.picTaWa ? "'" + p.picTaWa : "",
+    p.picIgNama || "",
+    p.picIgWa ? "'" + p.picIgWa : "",
+    p.catatan || "-"
+  ]);
+
+  return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    // =========================================================================
+    // STATE APLIKASI (IN-MEMORY + SINKRONISASI GOOGLE SHEETS)
+    // =========================================================================
+    const state = {
+      activeView: "form",
+      selectedSlotId: "pagi",
+      selectedIzin: "Sudah Disetujui",
+      isAdminUnlocked: false,
+      pinFailCount: 0,
+      pinLockUntil: 0,
+      isSubmitting: false,
+      isSyncing: false,
+      hasLoadedCloud: false,
+      lastSyncTime: null,
+      realtimeTimer: null,
+      latestSubmission: null,
+      confirmCallback: null,
+      submissions: []
+    };
+
+    // =========================================================================
+    // INISIALISASI HALAMAN
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("mode") === "cabang") {
+          document.getElementById("nav-tabs").classList.add("hidden");
+        } else {
+          try {
+            if (sessionStorage.getItem(SESSION_PIN_KEY) === "1") {
+              state.isAdminUnlocked = true;
+            }
+          } catch (_) {}
+        }
+
+        populateBranchDropdown();
+        renderSlotChoices();
+        renderIzinChoices();
+
+        document.getElementById("apps-script-preview").textContent = APPS_SCRIPT_TEMPLATE;
+        if (GOOGLE_SCRIPT_URL) {
+          document.getElementById("input-script-url").value = GOOGLE_SCRIPT_URL;
+          refreshFromGoogleSheet(true);
+        }
+
+        updateAdminLockUI();
+        updateSyncBadge();
+        renderRecap();
+
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && GOOGLE_SCRIPT_URL && state.activeView === "recap" && state.isAdminUnlocked) {
+            refreshFromGoogleSheet(true);
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closePinModal();
+            closeSetupModal();
+            closeConfirmModal();
+          }
+        });
+      } catch (err) {
+        console.error("Gagal inisialisasi:", err);
+      }
+    });
+
+    // =========================================================================
+    // DROPDOWN CABANG NASMOCO & PILIHAN INTERAKTIF
+    // =========================================================================
+    function populateBranchDropdown() {
+      const select = document.getElementById("select-cabang");
+      const groupsHtml = NASMOCO_BRANCH_GROUPS.map(group => {
+        const options = group.branches.map(b =>
+          `<option value="${escapeHtml(b.name)}" data-code="${escapeHtml(b.code)}">${escapeHtml(b.name)}</option>`
+        ).join("");
+        return `<optgroup label="Area ${escapeHtml(group.area)}">${options}</optgroup>`;
+      }).join("");
+
+      select.innerHTML = `
+        <option value="">-- Pilih Cabang Nasmoco (23 Cabang Jateng &amp; DIY) --</option>
+        ${groupsHtml}
+        <optgroup label="Lainnya">
+          <option value="__OTHER__" data-code="">Cabang / Outlet Lainnya (Tulis Manual)</option>
+        </optgroup>
+      `;
+    }
+
+    function handleCabangChange() {
+      const select = document.getElementById("select-cabang");
+      const selectedOption = select.options[select.selectedIndex];
+      const customWrap = document.getElementById("custom-cabang-wrap");
+      const kodeInput = document.getElementById("input-kode");
+
+      hideError("err-cabang");
+
+      if (select.value === "__OTHER__") {
+        customWrap.classList.remove("hidden");
+        kodeInput.value = "";
+        setTimeout(() => document.getElementById("input-cabang-lainnya").focus(), 50);
+      } else {
+        customWrap.classList.add("hidden");
+        hideError("err-cabang-lainnya");
+        const autoCode = selectedOption?.getAttribute("data-code") || "";
+        kodeInput.value = autoCode;
+      }
+    }
+
+    function renderSlotChoices() {
+      const container = document.getElementById("slot-options");
+      container.innerHTML = SLOT_CHOICES.map(slot => {
+        const active = state.selectedSlotId === slot.id;
+        return `
+          <button
+            type="button"
+            onclick="selectSlot('${slot.id}')"
+            class="p-3 rounded-xl border-2 text-left transition ${
+              active
+                ? "border-nasmoco-red bg-red-50/70 text-nasmoco-dark shadow-sm"
+                : "border-slate-200 bg-slate-50/50 hover:border-slate-300 text-slate-700"
+            }"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold">${escapeHtml(slot.label)}</span>
+              <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                active ? "border-nasmoco-red bg-nasmoco-red text-white" : "border-slate-300 bg-white"
+              }">
+                ${active ? `<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ""}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(slot.sub)}</p>
+          </button>
+        `;
+      }).join("");
+
+      const customWrap = document.getElementById("custom-slot-wrap");
+      customWrap.classList.toggle("hidden", state.selectedSlotId !== "custom");
+    }
+
+    function selectSlot(slotId) {
+      state.selectedSlotId = slotId;
+      hideError("err-slot");
+      renderSlotChoices();
+      if (slotId === "custom") {
+        setTimeout(() => document.getElementById("input-slot-custom").focus(), 50);
+      }
+    }
+
+    function renderIzinChoices() {
+      const container = document.getElementById("izin-options");
+      container.innerHTML = IZIN_CHOICES.map(item => {
+        const active = state.selectedIzin === item.value;
+        const isOk = item.value === "Sudah Disetujui";
+        return `
+          <button
+            type="button"
+            onclick="selectIzin('${item.value}')"
+            class="p-3 rounded-xl border-2 text-left transition ${
+              active
+                ? isOk
+                  ? "border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm"
+                  : "border-amber-500 bg-amber-50 text-amber-950 shadow-sm"
+                : "border-slate-200 bg-slate-50/50 hover:border-slate-300 text-slate-700"
+            }"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold">${escapeHtml(item.label)}</span>
+              <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                active
+                  ? isOk
+                    ? "border-emerald-600 bg-emerald-600 text-white"
+                    : "border-amber-500 bg-amber-500 text-white"
+                  : "border-slate-300 bg-white"
+              }">
+                ${active ? `<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ""}
+              </span>
+            </div>
+            <p class="text-[11px] opacity-75 mt-0.5">${escapeHtml(item.badge)}</p>
+          </button>
+        `;
+      }).join("");
+
+      const estWrap = document.getElementById("est-izin-wrap");
+      estWrap.classList.toggle("hidden", state.selectedIzin !== "Dalam Proses");
+    }
+
+    function selectIzin(val) {
+      state.selectedIzin = val;
+      hideError("err-izin");
+      hideError("err-est-izin");
+      renderIzinChoices();
+    }
+
+    // =========================================================================
+    // SUBMIT FORM KONFIRMASI CABANG
+    // =========================================================================
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      if (state.isSubmitting) return;
+
+      const selectCabang = document.getElementById("select-cabang");
+      const customCabangVal = document.getElementById("input-cabang-lainnya").value.trim();
+      const cabang = selectCabang.value === "__OTHER__" ? customCabangVal : selectCabang.value;
+      const kodeCabang = document.getElementById("input-kode").value.trim().toUpperCase() || "-";
+      const lokasi = document.getElementById("input-lokasi").value.trim();
+      const mapsUrl = normalizeSafeUrl(document.getElementById("input-maps").value.trim());
+      const tanggalFinal = document.getElementById("input-tanggal").value;
+
+      let slotWaktu = "";
+      if (state.selectedSlotId === "custom") {
+        slotWaktu = document.getElementById("input-slot-custom").value.trim();
+      } else {
+        slotWaktu = SLOT_CHOICES.find(s => s.id === state.selectedSlotId)?.value || "";
+      }
+
+      const statusIzin = state.selectedIzin;
+      const estSelesaiIzin = statusIzin === "Dalam Proses"
+        ? document.getElementById("input-est-izin").value
+        : "-";
+
+      const nopol = document.getElementById("input-nopol").value.trim().toUpperCase();
+      const statusGps = document.getElementById("select-gps").value;
+      const gpsNote = document.getElementById("input-gps-note").value.trim() || "-";
+
+      const picTmsNama = document.getElementById("input-pic-tms-nama").value.trim();
+      const picTmsWa = document.getElementById("input-pic-tms-wa").value.trim();
+      const picTaNama = document.getElementById("input-pic-ta-nama").value.trim();
+      const picTaWa = document.getElementById("input-pic-ta-wa").value.trim();
+      const picIgNama = document.getElementById("input-pic-ig-nama").value.trim();
+      const picIgWa = document.getElementById("input-pic-ig-wa").value.trim();
+      const catatan = document.getElementById("input-catatan").value.trim() || "-";
+
+      let firstErr = null;
+      const flagErr = (errId, focusEl) => {
+        document.getElementById(errId).classList.remove("hidden");
+        if (!firstErr) firstErr = focusEl || document.getElementById(errId);
+      };
+
+      if (!selectCabang.value) flagErr("err-cabang", selectCabang);
+      if (selectCabang.value === "__OTHER__" && !customCabangVal) flagErr("err-cabang-lainnya", document.getElementById("input-cabang-lainnya"));
+      if (!lokasi) flagErr("err-lokasi", document.getElementById("input-lokasi"));
+      if (!tanggalFinal) flagErr("err-tanggal", document.getElementById("input-tanggal"));
+      if (!slotWaktu) flagErr("err-slot", document.getElementById("input-slot-custom"));
+      if (statusIzin === "Dalam Proses" && !estSelesaiIzin) flagErr("err-est-izin", document.getElementById("input-est-izin"));
+      if (!nopol) flagErr("err-nopol", document.getElementById("input-nopol"));
+      if (!picTmsNama || !picTmsWa) flagErr("err-pic-tms", document.getElementById("input-pic-tms-nama"));
+      if (!picTaNama || !picTaWa) flagErr("err-pic-ta", document.getElementById("input-pic-ta-nama"));
+      if (!picIgNama || !picIgWa) flagErr("err-pic-ig", document.getElementById("input-pic-ig-nama"));
+
+      if (firstErr) {
+        firstErr.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Mohon lengkapi semua kolom wajib terlebih dahulu.", "error");
+        return;
+      }
+
+      const now = new Date();
+      const timestamp = now.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" })
+        + " " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+      const payload = {
+        id: "NSM-" + Date.now().toString().slice(-6) + "-" + Math.floor(10 + Math.random() * 90),
+        timestamp,
+        cabang,
+        kodeCabang,
+        lokasi,
+        mapsUrl,
+        tanggalFinal,
+        slotWaktu,
+        statusIzin,
+        estSelesaiIzin,
+        nopol,
+        statusGps,
+        gpsNote,
+        picTmsNama,
+        picTmsWa,
+        picTaNama,
+        picTaWa,
+        picIgNama,
+        picIgWa,
+        catatan
+      };
+
+      state.isSubmitting = true;
+      setSubmitLoading(true);
+
+      try {
+        if (GOOGLE_SCRIPT_URL) {
+          const res = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          try {
+            const resJson = await res.json();
+            if (resJson && resJson.status && resJson.status !== "success") {
+              throw new Error(resJson.message || "Respon Apps Script gagal.");
+            }
+          } catch (parseErr) {
+            if (!(parseErr instanceof SyntaxError)) throw parseErr;
+          }
+          showToast("Konfirmasi berhasil tersimpan ke Google Sheets HO!", "success");
+        } else {
+          showToast("Konfirmasi tercatat di rekap sesi ini! (Pasang Link GAS untuk simpan permanen)", "success");
+        }
+
+        state.submissions.unshift(payload);
+        state.latestSubmission = payload;
+
+        renderReceiptCard(payload);
+        document.getElementById("tms-form").classList.add("hidden");
+        document.getElementById("success-card").classList.remove("hidden");
+        renderRecap();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        if (GOOGLE_SCRIPT_URL) refreshFromGoogleSheet(true);
+      } catch (err) {
+        console.error("Gagal mengirim form:", err);
+        showToast("Gagal terhubung ke Google Sheets. Periksa koneksi internet lalu coba lagi.", "error");
+      } finally {
+        state.isSubmitting = false;
+        setSubmitLoading(false);
+      }
+    }
+
+    function setSubmitLoading(loading) {
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = loading;
+      btn.innerHTML = loading
+        ? `<span>Mengirim Konfirmasi...</span>`
+        : `<span>Kirim Konfirmasi ke HO</span><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>`;
+    }
+
+    function renderReceiptCard(d) {
+      const rows = [
+        ["Cabang Nasmoco", `${d.cabang} (${d.kodeCabang})`],
+        ["Lokasi Final", d.lokasi],
+        ["Tanggal & Slot", `${formatDateID(d.tanggalFinal)} • ${d.slotWaktu}`],
+        ["Status Izin", d.statusIzin === "Dalam Proses" ? `Dalam Proses (Est. ${formatDateID(d.estSelesaiIzin)})` : "Sudah Disetujui"],
+        ["Armada Hilux Rangga", `${d.nopol} • GPS: ${d.statusGps}`],
+        ["PIC TMS", `${d.picTmsNama} (${d.picTmsWa})`],
+        ["PIC TA", `${d.picTaNama} (${d.picTaWa})`],
+        ["Admin IG", `${d.picIgNama} (${d.picIgWa})`],
+        ...(d.catatan && d.catatan !== "-" ? [["Catatan", d.catatan]] : [])
+      ];
+      document.getElementById("receipt-details").innerHTML = rows.map(([label, val]) => `
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-slate-200/70 last:border-0 pb-2 last:pb-0">
+          <span class="text-slate-500 shrink-0">${escapeHtml(label)}</span>
+          <span class="font-semibold text-nasmoco-dark sm:text-right">${escapeHtml(val)}</span>
+        </div>
+      `).join("");
+    }
+
+    function copyLatestReceiptWA() {
+      const d = state.latestSubmission;
+      if (!d) return;
+      const lines = [
+        `*KONFIRMASI POP-UP EVENT TMS NASMOCO*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `• *Cabang:* ${d.cabang} (${d.kodeCabang})`,
+        `• *Lokasi Final:* ${d.lokasi}${d.mapsUrl ? `\n  Maps: ${d.mapsUrl}` : ""}`,
+        `• *Tanggal Final:* ${formatDateID(d.tanggalFinal)}`,
+        `• *Slot Waktu:* ${d.slotWaktu}`,
+        `• *Status Izin:* ${d.statusIzin}${d.statusIzin === "Dalam Proses" ? ` (Est. ${formatDateID(d.estSelesaiIzin)})` : ""}`,
+        `• *Hilux Rangga TMS:* ${d.nopol} | GPS: ${d.statusGps}${d.gpsNote !== "-" ? ` (${d.gpsNote})` : ""}`,
+        `• *PIC TMS:* ${d.picTmsNama} (${d.picTmsWa})`,
+        `• *PIC TA:* ${d.picTaNama} (${d.picTaWa})`,
+        `• *Admin IG:* ${d.picIgNama} (${d.picIgWa})`,
+        d.catatan !== "-" ? `• *Catatan:* ${d.catatan}` : null
+      ].filter(Boolean);
+      copyTextToClipboard(lines.join("\n"), "Format laporan WA berhasil disalin!");
+    }
+
+    function resetForm() {
+      document.getElementById("tms-form").reset();
+      [
+        "err-cabang", "err-cabang-lainnya", "err-lokasi", "err-tanggal",
+        "err-slot", "err-izin", "err-est-izin", "err-nopol", "err-gps",
+        "err-pic-tms", "err-pic-ta", "err-pic-ig"
+      ].forEach(hideError);
+
+      document.getElementById("input-tanggal").value = "2026-12-12";
+      document.getElementById("custom-cabang-wrap").classList.add("hidden");
+      state.selectedSlotId = "pagi";
+      state.selectedIzin = "Sudah Disetujui";
+      renderSlotChoices();
+      renderIzinChoices();
+
+      document.getElementById("success-card").classList.add("hidden");
+      document.getElementById("tms-form").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB & KUNCI PIN HO
+    // =========================================================================
+    function switchView(view) {
+      if (view === "recap" && !state.isAdminUnlocked) {
+        openPinModal();
+        return;
+      }
+
+      state.activeView = view;
+      const viewForm = document.getElementById("view-form");
+      const viewRecap = document.getElementById("view-recap");
+      const tabForm = document.getElementById("tab-form");
+      const tabRecap = document.getElementById("tab-recap");
+
+      if (view === "form") {
+        stopRealtimeSync();
+        viewForm.classList.remove("hidden");
+        viewRecap.classList.add("hidden");
+        tabForm.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-nasmoco-red text-white shadow-sm";
+        tabRecap.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white flex items-center gap-1.5";
+      } else {
+        viewForm.classList.add("hidden");
+        viewRecap.classList.remove("hidden");
+        tabRecap.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-nasmoco-red text-white shadow-sm flex items-center gap-1.5";
+        tabForm.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white";
+        renderRecap();
+        if (GOOGLE_SCRIPT_URL) {
+          refreshFromGoogleSheet(true);
+          startRealtimeSync();
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openPinModal() {
+      const input = document.getElementById("input-pin");
+      input.value = "";
+      input.type = "password";
+      document.getElementById("pin-eye-open").classList.remove("hidden");
+      document.getElementById("pin-eye-closed").classList.add("hidden");
+      hideError("err-pin");
+      document.getElementById("pin-modal").classList.remove("hidden");
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closePinModal() {
+      document.getElementById("pin-modal").classList.add("hidden");
+    }
+
+    function togglePinVisibility() {
+      const input = document.getElementById("input-pin");
+      const eyeOpen = document.getElementById("pin-eye-open");
+      const eyeClosed = document.getElementById("pin-eye-closed");
+
+      if (input.type === "password") {
+        input.type = "text";
+        eyeOpen.classList.add("hidden");
+        eyeClosed.classList.remove("hidden");
+      } else {
+        input.type = "password";
+        eyeOpen.classList.remove("hidden");
+        eyeClosed.classList.add("hidden");
+      }
+      input.focus();
+    }
+
+    function handlePinSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById("input-pin");
+      const errEl = document.getElementById("err-pin");
+      const now = Date.now();
+
+      if (now < state.pinLockUntil) {
+        errEl.textContent = `Tunggu ${Math.ceil((state.pinLockUntil - now) / 1000)} detik sebelum mencoba lagi.`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (input.value.trim() === ADMIN_PIN) {
+        state.isAdminUnlocked = true;
+        state.pinFailCount = 0;
+        try {
+          sessionStorage.setItem(SESSION_PIN_KEY, "1");
+        } catch (_) {}
+
+        closePinModal();
+        updateAdminLockUI();
+        showToast("Dashboard Rekap HO terbuka.", "success");
+        switchView("recap");
+      } else {
+        state.pinFailCount += 1;
+        if (state.pinFailCount >= 5) {
+          state.pinLockUntil = Date.now() + 15000;
+          state.pinFailCount = 0;
+          errEl.textContent = "Salah 5 kali. Tunggu 15 detik.";
+        } else {
+          errEl.textContent = "PIN tidak sesuai. Silakan coba lagi.";
+        }
+        errEl.classList.remove("hidden");
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function lockAdminPanel() {
+      stopRealtimeSync();
+      state.isAdminUnlocked = false;
+      try {
+        sessionStorage.removeItem(SESSION_PIN_KEY);
+      } catch (_) {}
+
+      updateAdminLockUI();
+      switchView("form");
+      showToast("Dashboard HO dikunci kembali.", "info");
+    }
+
+    function updateAdminLockUI() {
+      document.getElementById("recap-lock-icon").classList.toggle("hidden", state.isAdminUnlocked);
+      document.getElementById("nav-count-badge").classList.toggle("hidden", !state.isAdminUnlocked);
+    }
+
+    // =========================================================================
+    // RENDER DASHBOARD REKAP HO & TRACKER 23 CABANG
+    // =========================================================================
+    function renderRecap() {
+      const items = state.submissions;
+      document.getElementById("nav-count-badge").textContent = items.length;
+
+      const reportedSet = new Set(items.map(i => (i.cabang || "").trim().toLowerCase()));
+      let officialReported = 0;
+      ALL_OFFICIAL_BRANCHES.forEach(b => {
+        if (reportedSet.has(b.name.toLowerCase())) officialReported++;
+      });
+
+      const pct = Math.round((officialReported / ALL_OFFICIAL_BRANCHES.length) * 100);
+      document.getElementById("stat-branches").textContent = `${officialReported} / ${ALL_OFFICIAL_BRANCHES.length}`;
+      document.getElementById("stat-branches-bar").style.width = `${pct}%`;
+
+      const izinOk = items.filter(i => i.statusIzin === "Sudah Disetujui").length;
+      const izinProses = items.filter(i => i.statusIzin === "Dalam Proses").length;
+      document.getElementById("stat-izin-ok").textContent = izinOk;
+      document.getElementById("stat-izin-proses").textContent = `${izinProses} dalam proses`;
+
+      const pagi = items.filter(i => (i.slotWaktu || "").toLowerCase().includes("pagi")).length;
+      const sore = items.filter(i => (i.slotWaktu || "").toLowerCase().includes("sore")).length;
+      document.getElementById("stat-slots").textContent = `${pagi} / ${sore}`;
+
+      const gpsOk = items.filter(i => i.statusGps === "Terpasang & Aktif").length;
+      const gpsIssue = items.length - gpsOk;
+      document.getElementById("stat-gps-ok").textContent = gpsOk;
+      document.getElementById("stat-gps-issue").textContent = `${gpsIssue} perlu cek/belum pasang`;
+
+      const trackerEl = document.getElementById("branch-tracker-grid");
+      trackerEl.innerHTML = ALL_OFFICIAL_BRANCHES.map(b => {
+        const done = reportedSet.has(b.name.toLowerCase());
+        const shortName = b.name.replace("Nasmoco ", "");
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border ${
+            done
+              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+              : "bg-slate-50 text-slate-500 border-slate-200"
+          }">
+            <span class="w-1.5 h-1.5 rounded-full ${done ? "bg-emerald-600" : "bg-slate-300"}"></span>
+            ${escapeHtml(shortName)}
+          </span>
+        `;
+      }).join("");
+
+      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const filterIzin = document.getElementById("filter-izin")?.value || "all";
+
+      const filtered = items.filter(item => {
+        if (filterIzin !== "all" && item.statusIzin !== filterIzin) return false;
+        if (!q) return true;
+        return [
+          item.cabang, item.kodeCabang, item.lokasi, item.nopol,
+          item.picTmsNama, item.picTaNama, item.picIgNama, item.catatan
+        ].join(" ").toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("recap-table-body");
+      if (state.isSyncing && !state.hasLoadedCloud && items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 animate-pulse">Mengambil data dari Google Sheets...</td></tr>`;
+      } else if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">${items.length === 0 ? "Belum ada laporan cabang masuk." : "Tidak ada data yang cocok dengan filter."}</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(d => {
+          const safeMapUrl = normalizeSafeUrl(d.mapsUrl);
+          return `
+            <tr class="hover:bg-slate-50/80 transition align-top">
+              <td class="py-3.5 px-4">
+                <p class="font-bold text-nasmoco-dark">${escapeHtml(d.cabang)}</p>
+                <p class="text-[11px] text-slate-500">Kode: ${escapeHtml(d.kodeCabang)}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(d.timestamp)}</p>
+              </td>
+              <td class="py-3.5 px-4 max-w-[240px]">
+                <p class="font-medium text-slate-800">${escapeHtml(d.lokasi)}</p>
+                <p class="text-xs text-nasmoco-red font-semibold mt-1">${escapeHtml(formatDateID(d.tanggalFinal))}</p>
+                <p class="text-[11px] text-slate-500">${escapeHtml(d.slotWaktu)}</p>
+                ${safeMapUrl ? `<a href="${escapeHtml(safeMapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[11px] font-semibold text-blue-600 hover:underline">Buka Google Maps &rarr;</a>` : ""}
+                ${d.catatan && d.catatan !== "-" ? `<p class="text-[11px] text-slate-500 italic mt-1">Catatan: ${escapeHtml(d.catatan)}</p>` : ""}
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                  d.statusIzin === "Sudah Disetujui"
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    : "bg-amber-50 text-amber-700 border border-amber-200"
+                }">
+                  ${escapeHtml(d.statusIzin)}
+                </span>
+                ${d.statusIzin === "Dalam Proses" ? `<p class="text-[11px] text-amber-700 mt-1">Est: ${escapeHtml(formatDateID(d.estSelesaiIzin))}</p>` : ""}
+              </td>
+              <td class="py-3.5 px-4">
+                <p class="font-bold text-slate-800 tracking-wide">${escapeHtml(d.nopol)}</p>
+                <p class="text-[11px] mt-0.5 ${d.statusGps === "Terpasang & Aktif" ? "text-emerald-700" : "text-amber-700"} font-medium">${escapeHtml(d.statusGps)}</p>
+                ${d.gpsNote && d.gpsNote !== "-" ? `<p class="text-[10px] text-slate-500">${escapeHtml(d.gpsNote)}</p>` : ""}
+              </td>
+              <td class="py-3.5 px-4 space-y-1 text-[11px]">
+                <p><strong class="text-slate-700">TMS:</strong> ${escapeHtml(d.picTmsNama)} ${renderWaLink(d.picTmsWa)}</p>
+                <p><strong class="text-slate-700">TA:</strong> ${escapeHtml(d.picTaNama)} ${renderWaLink(d.picTaWa)}</p>
+                <p><strong class="text-slate-700">IG:</strong> ${escapeHtml(d.picIgNama)} ${renderWaLink(d.picIgWa)}</p>
+              </td>
+              <td class="py-3.5 px-4 text-right">
+                <button
+                  type="button"
+                  onclick="askDeleteItem('${escapeHtml(d.id)}')"
+                  class="p-2 rounded-lg text-slate-400 hover:text-nasmoco-red hover:bg-red-50 transition"
+                  title="Hapus laporan"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function askDeleteItem(id) {
+      const target = state.submissions.find(i => String(i.id) === String(id));
+      const label = target ? target.cabang : "data ini";
+      openConfirmModal(
+        "Hapus Laporan Cabang?",
+        `Laporan dari "${label}" akan dihapus dari rekap${GOOGLE_SCRIPT_URL ? " dan Google Sheets" : ""}.`,
+        async () => {
+          if (GOOGLE_SCRIPT_URL) {
+            try {
+              const res = await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                redirect: "follow",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "delete", id })
+              });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+            } catch (err) {
+              showToast("Gagal menghapus dari Google Sheets.", "error");
+              return;
+            }
+          }
+          state.submissions = state.submissions.filter(i => String(i.id) !== String(id));
+          renderRecap();
+          showToast(`Laporan ${label} dihapus.`, "info");
+          if (GOOGLE_SCRIPT_URL) refreshFromGoogleSheet(true);
+        }
+      );
+    }
+
+    // =========================================================================
+    // EKSPOR CSV, REMINDER WA & REKAP HO
+    // =========================================================================
+    function exportCSV() {
+      if (state.submissions.length === 0) {
+        showToast("Belum ada data untuk diunduh.", "error");
+        return;
+      }
+      const headers = [
+        "No", "ID", "Waktu Input", "Cabang Nasmoco", "Kode Cabang",
+        "Lokasi Final", "Link Maps", "Tanggal Final", "Slot Waktu",
+        "Status Izin", "Est. Selesai Izin", "No. Polisi Hilux Rangga",
+        "Status GPS", "Catatan GPS", "PIC TMS", "WA PIC TMS",
+        "PIC TA", "WA PIC TA", "Admin IG", "WA Admin IG", "Catatan"
+      ];
+      const rows = state.submissions.map((d, idx) => [
+        idx + 1, d.id, d.timestamp, d.cabang, d.kodeCabang,
+        d.lokasi, d.mapsUrl, d.tanggalFinal, d.slotWaktu,
+        d.statusIzin, d.estSelesaiIzin, d.nopol,
+        d.statusGps, d.gpsNote, d.picTmsNama, d.picTmsWa ? `="${d.picTmsWa}"` : "",
+        d.picTaNama, d.picTaWa ? `="${d.picTaWa}"` : "", d.picIgNama, d.picIgWa ? `="${d.picIgWa}"` : "",
+        d.catatan
+      ]);
+
+      const csv = "\uFEFF" + [headers, ...rows]
+        .map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\r\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_PopUp_Event_TMS_Nasmoco_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File Spreadsheet (.CSV) berhasil diunduh!", "success");
+    }
+
+    function copyPendingReminderWA() {
+      const reportedSet = new Set(state.submissions.map(i => (i.cabang || "").trim().toLowerCase()));
+      const pending = ALL_OFFICIAL_BRANCHES.filter(b => !reportedSet.has(b.name.toLowerCase()));
+
+      if (pending.length === 0) {
+        showToast("Seluruh 23 cabang Nasmoco sudah mengirim konfirmasi!", "success");
+        return;
+      }
+
+      const lines = [
+        `*REMINDER KONFIRMASI POP-UP EVENT TMS NASMOCO*`,
+        `Update cabang yang *belum* mengirim form konfirmasi (${pending.length}/${ALL_OFFICIAL_BRANCHES.length} cabang):`,
+        ``,
+        ...pending.map((b, i) => `${i + 1}. ${b.name}`),
+        ``,
+        `Mohon segera melengkapi form konfirmasi Pop-Up Event TMS cabang. Terima kasih!`
+      ];
+      copyTextToClipboard(lines.join("\n"), `Daftar ${pending.length} cabang belum lapor berhasil disalin!`);
+    }
+
+    function copyFullRecapWA() {
+      if (state.submissions.length === 0) {
+        showToast("Belum ada laporan untuk disalin.", "error");
+        return;
+      }
+      const lines = [
+        `*REKAP POP-UP EVENT TMS — NASMOCO GROUP*`,
+        `Total Masuk: *${state.submissions.length} Laporan*`,
+        ``,
+        ...state.submissions.map((d, i) =>
+          `${i + 1}. *${d.cabang}*\n   • Lokasi: ${d.lokasi}\n   • Jadwal: ${formatDateID(d.tanggalFinal)} | ${d.slotWaktu}\n   • Izin: ${d.statusIzin} | Unit: ${d.nopol} (${d.statusGps})\n   • PIC TMS: ${d.picTmsNama} (${d.picTmsWa})`
+        )
+      ];
+      copyTextToClipboard(lines.join("\n"), "Rekap lengkap HO berhasil disalin!");
+    }
+
+    // =========================================================================
+    // INTEGRASI GOOGLE SHEETS REALTIME & SETUP MODAL
+    // =========================================================================
+    function openSetupModal() {
+      document.getElementById("setup-modal").classList.remove("hidden");
+    }
+
+    function closeSetupModal() {
+      document.getElementById("setup-modal").classList.add("hidden");
+    }
+
+    async function saveScriptUrlSession() {
+      const urlVal = document.getElementById("input-script-url").value.trim();
+      if (!urlVal) {
+        GOOGLE_SCRIPT_URL = "";
+        stopRealtimeSync();
+        updateSyncBadge(false);
+        showToast("Koneksi Google Sheets dilepas (Mode Sesi Lokal).", "info");
+        return;
+      }
+      if (!urlVal.startsWith("https://script.google.com/")) {
+        showToast("URL harus diawali https://script.google.com/...", "error");
+        return;
+      }
+      GOOGLE_SCRIPT_URL = urlVal;
+      state.hasLoadedCloud = false;
+      updateSyncBadge();
+      const ok = await refreshFromGoogleSheet(false);
+      if (ok) {
+        if (state.activeView === "recap") startRealtimeSync();
+        closeSetupModal();
+      }
+    }
+
+    async function refreshFromGoogleSheet(silent = false) {
+      if (!GOOGLE_SCRIPT_URL || state.isSyncing) return false;
+      state.isSyncing = true;
+      setSyncLoading(true);
+      if (!state.hasLoadedCloud) renderRecap();
+
+      try {
+        const sep = GOOGLE_SCRIPT_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}${sep}_ts=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store",
+          redirect: "follow"
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (json.status === "success" && Array.isArray(json.data)) {
+          state.submissions = json.data.slice().reverse();
+          state.hasLoadedCloud = true;
+          state.lastSyncTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          renderRecap();
+          updateSyncBadge(true);
+          if (!silent) showToast(`Sinkron ${state.submissions.length} laporan cabang dari Google Sheets!`, "success");
+          return true;
+        }
+        throw new Error("Format respon tidak sesuai.");
+      } catch (err) {
+        console.error(err);
+        updateSyncBadge(false, true);
+        if (!silent) showToast("Gagal mengambil data. Pastikan akses Web App diset 'Anyone'.", "error");
+        return false;
+      } finally {
+        state.isSyncing = false;
+        setSyncLoading(false);
+      }
+    }
+
+    function startRealtimeSync() {
+      stopRealtimeSync();
+      if (!GOOGLE_SCRIPT_URL) return;
+      state.realtimeTimer = setInterval(() => {
+        if (!document.hidden && state.activeView === "recap" && state.isAdminUnlocked && !state.isSyncing) {
+          refreshFromGoogleSheet(true);
+        }
+      }, REALTIME_SYNC_MS);
+    }
+
+    function stopRealtimeSync() {
+      if (state.realtimeTimer) {
+        clearInterval(state.realtimeTimer);
+        state.realtimeTimer = null;
+      }
+    }
+
+    function setSyncLoading(loading) {
+      const btn = document.getElementById("btn-sync-sheet");
+      const icon = document.getElementById("sync-icon");
+      const label = document.getElementById("sync-btn-label");
+      if (!btn) return;
+      btn.disabled = loading;
+      icon?.classList.toggle("animate-spin", loading);
+      if (label) label.textContent = loading ? "Menyinkronkan..." : "Sinkronkan";
+    }
+
+    function updateSyncBadge(connected = Boolean(GOOGLE_SCRIPT_URL), hasError = false) {
+      const badge = document.getElementById("sync-status-badge");
+      const btn = document.getElementById("btn-sync-sheet");
+      const lastSync = document.getElementById("last-sync-text");
+      const warningBanner = document.getElementById("gas-warning-banner");
+
+      if (GOOGLE_SCRIPT_URL) {
+        btn.classList.remove("hidden");
+        warningBanner?.classList.add("hidden");
+        if (hasError) {
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/20 text-rose-200 border border-rose-400/30";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Koneksi Sheets Terganggu`;
+        } else if (connected && state.hasLoadedCloud) {
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync • Google Sheets`;
+        } else {
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Menghubungkan...`;
+        }
+        lastSync.textContent = state.lastSyncTime ? `Diperbarui ${state.lastSyncTime}` : "";
+      } else {
+        btn.classList.add("hidden");
+        warningBanner?.classList.remove("hidden");
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Mode Sesi Lokal (Belum terhubung Spreadsheet)`;
+        lastSync.textContent = "";
+      }
+    }
+
+    function copyAppsScriptCode() {
+      copyTextToClipboard(APPS_SCRIPT_TEMPLATE, "Kode Apps Script Pop-Up Event TMS disalin!");
+    }
+
+    function copyCabangLink() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("mode", "cabang");
+        copyTextToClipboard(url.toString(), "Link khusus cabang (?mode=cabang) disalin! Tab Rekap HO otomatis tersembunyi.");
+      } catch (_) {
+        copyTextToClipboard("?mode=cabang", "Tambahkan ?mode=cabang di akhir URL GitHub Pages Anda.");
+      }
+    }
+
+    // =========================================================================
+    // UTILITAS UMUM & SANITASI
+    // =========================================================================
+    function hideError(id) {
+      document.getElementById(id)?.classList.add("hidden");
+    }
+
+    function normalizeSafeUrl(rawUrl) {
+      if (!rawUrl) return "";
+      const trimmed = String(rawUrl).trim();
+      if (!trimmed) return "";
+      const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
+      try {
+        const parsed = new URL(withProto);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.href;
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function renderWaLink(rawWa) {
+      if (!rawWa) return "";
+      const cleanDigits = String(rawWa).replace(/[^\d]/g, "");
+      if (!cleanDigits) return `(${escapeHtml(rawWa)})`;
+      const intl = cleanDigits.startsWith("0")
+        ? "62" + cleanDigits.slice(1)
+        : cleanDigits.startsWith("62")
+          ? cleanDigits
+          : "62" + cleanDigits;
+      return `<a href="https://wa.me/${intl}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-medium">(${escapeHtml(rawWa)})</a>`;
+    }
+
+    function formatDateID(isoDate) {
+      if (!isoDate || isoDate === "-") return "-";
+      const str = String(isoDate).trim();
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        const mIdx = parseInt(isoMatch[2], 10) - 1;
+        return `${parseInt(isoMatch[3], 10)} ${months[mIdx] || isoMatch[2]} ${isoMatch[1]}`;
+      }
+
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        return `${parsed.getDate()} ${months[parsed.getMonth()]} ${parsed.getFullYear()}`;
+      }
+      return str;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? (successMsg || "Disalin!") : "Gagal menyalin otomatis.", ok ? "success" : "error");
+      } catch (err) {
+        showToast("Gagal menyalin teks.", "error");
+      }
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const cls = {
+        success: "bg-nasmoco-dark text-white border-emerald-500/50",
+        error: "bg-nasmoco-red text-white border-red-400",
+        info: "bg-slate-800 text-white border-slate-600"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2 ${cls[type] || cls.info}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove("opacity-0", "translate-y-2"));
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      state.confirmCallback = onOk;
+      document.getElementById("confirm-ok-btn").onclick = async () => {
+        const cb = state.confirmCallback;
+        closeConfirmModal();
+        if (cb) await cb();
+      };
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      state.confirmCallback = null;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+  </script>
+</body>
+</html>
