@@ -134,32 +134,95 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <!-- Dropdown Cabang Nasmoco -->
-            <div class="sm:col-span-2 space-y-1.5">
-              <label for="select-cabang" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-                Nama Cabang Nasmoco <span class="text-nasmoco-red">*</span>
-              </label>
-              <select
-                id="select-cabang"
-                onchange="handleCabangChange()"
-                required
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:border-nasmoco-red focus:bg-white transition"
-              >
-                <option value="">-- Pilih Cabang Nasmoco --</option>
-              </select>
-              <p id="err-cabang" class="hidden text-xs text-nasmoco-red font-medium">Silakan pilih nama cabang Nasmoco.</p>
+            <!-- Multi-Select Cabang Nasmoco -->
+            <div class="sm:col-span-2 space-y-1.5" id="branch-multiselect-wrapper">
+              <div class="flex items-center justify-between gap-2">
+                <label for="branch-dropdown-trigger" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                  Nama Cabang Nasmoco <span class="text-slate-400 font-normal lowercase">(bisa pilih &gt;1 cabang)</span> <span class="text-nasmoco-red">*</span>
+                </label>
+                <span id="selected-branch-count" class="hidden px-2 py-0.5 rounded-full bg-red-50 text-nasmoco-red border border-red-200 text-[11px] font-bold">
+                  0 Cabang
+                </span>
+              </div>
+
+              <div class="relative">
+                <!-- Trigger & Area Badge Cabang Terpilih -->
+                <div
+                  id="branch-dropdown-trigger"
+                  role="button"
+                  tabindex="0"
+                  onclick="toggleBranchDropdown()"
+                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBranchDropdown();}"
+                  class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 hover:border-slate-400 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:border-nasmoco-red focus:bg-white transition cursor-pointer flex items-center justify-between gap-2"
+                >
+                  <div id="selected-branches-chips" class="flex flex-wrap items-center gap-1.5 flex-1">
+                    <span class="text-slate-400 font-normal">-- Pilih 1 atau Beberapa Cabang Nasmoco --</span>
+                  </div>
+                  <svg id="branch-dropdown-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+
+                <!-- Panel Dropdown Checklist Cabang -->
+                <div
+                  id="branch-dropdown-panel"
+                  class="hidden absolute left-0 right-0 z-30 mt-1.5 rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
+                >
+                  <!-- Pencarian & Reset -->
+                  <div class="p-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
+                    <div class="relative flex-1">
+                      <input
+                        type="text"
+                        id="branch-search-input"
+                        oninput="renderBranchChecklist()"
+                        placeholder="Cari cabang (contoh: Pemuda, Solo, Janti)..."
+                        class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-nasmoco-red"
+                      />
+                      <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                    </div>
+                    <button
+                      type="button"
+                      id="btn-clear-branches"
+                      onclick="clearAllSelectedBranches(event)"
+                      class="hidden px-2.5 py-2 rounded-xl text-xs font-semibold text-nasmoco-red hover:bg-red-50 transition shrink-0"
+                    >
+                      Reset
+                    </button>
+                  </div>
+
+                  <!-- Daftar Checkbox 23 Cabang per Wilayah -->
+                  <div id="branch-checklist-container" class="max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
+
+                  <!-- Footer Panel -->
+                  <div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                    <span class="text-[11px] text-slate-500">Centang semua cabang yang bergabung di titik ini</span>
+                    <button
+                      type="button"
+                      onclick="toggleBranchDropdown(false)"
+                      class="px-3.5 py-1.5 rounded-lg bg-nasmoco-dark hover:bg-slate-800 text-white text-xs font-semibold transition"
+                    >
+                      Selesai
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-slate-500">Bisa pilih lebih dari 1 cabang jika mengadakan Pop-Up Event bersama dalam 1 titik.</p>
+              <p id="err-cabang" class="hidden text-xs text-nasmoco-red font-medium">Silakan pilih minimal 1 cabang Nasmoco.</p>
             </div>
 
             <!-- Kode Cabang -->
             <div class="space-y-1.5">
               <label for="input-kode" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-                Kode Cabang <span class="text-slate-400 font-normal lowercase">(opsional)</span>
+                Kode Cabang <span class="text-slate-400 font-normal lowercase">(otomatis / edit)</span>
               </label>
               <input
                 type="text"
                 id="input-kode"
                 oninput="this.value = this.value.toUpperCase()"
-                placeholder="Contoh: SMG-PMD"
+                placeholder="Contoh: SMG-PMD, SMG-KLG"
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-sm uppercase text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nasmoco-red focus:border-nasmoco-red focus:bg-white transition"
               />
             </div>
@@ -1053,23 +1116,26 @@ function doPost(e) {
     // =========================================================================
     const state = {
       activeView: "form",
+      selectedBranches: [],
+      hasOtherBranch: false,
+      isBranchDropdownOpen: false,
       selectedSlotId: "pagi",
       selectedIzin: "Sudah Disetujui",
-      isAdminUnlocked: false,
-      pinFailCount: 0,
-      pinLockUntil: 0,
+      submissions: [],
+      latestSubmission: null,
       isSubmitting: false,
       isSyncing: false,
       hasLoadedCloud: false,
       lastSyncTime: null,
       realtimeTimer: null,
-      latestSubmission: null,
-      confirmCallback: null,
-      submissions: []
+      isAdminUnlocked: false,
+      pinFailCount: 0,
+      pinLockUntil: 0,
+      confirmCallback: null
     };
 
     // =========================================================================
-    // INISIALISASI HALAMAN
+    // INISIALISASI SAAT HALAMAN DIMUAT
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       try {
@@ -1084,7 +1150,15 @@ function doPost(e) {
           } catch (_) {}
         }
 
+        const customCabangInput = document.getElementById("input-cabang-lainnya");
+        if (customCabangInput) {
+          customCabangInput.addEventListener("input", () => {
+            renderSelectedBranchChips();
+          });
+        }
+
         populateBranchDropdown();
+        renderSelectedBranchChips();
         renderSlotChoices();
         renderIzinChoices();
 
@@ -1098,6 +1172,13 @@ function doPost(e) {
         updateSyncBadge();
         renderRecap();
 
+        document.addEventListener("click", (e) => {
+          const wrapper = document.getElementById("branch-multiselect-wrapper");
+          if (state.isBranchDropdownOpen && wrapper && !wrapper.contains(e.target)) {
+            toggleBranchDropdown(false);
+          }
+        });
+
         document.addEventListener("visibilitychange", () => {
           if (!document.hidden && GOOGLE_SCRIPT_URL && state.activeView === "recap" && state.isAdminUnlocked) {
             refreshFromGoogleSheet(true);
@@ -1106,6 +1187,7 @@ function doPost(e) {
 
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
+            toggleBranchDropdown(false);
             closePinModal();
             closeSetupModal();
             closeConfirmModal();
@@ -1117,43 +1199,186 @@ function doPost(e) {
     });
 
     // =========================================================================
-    // DROPDOWN CABANG NASMOCO & PILIHAN INTERAKTIF
+    // MULTI-SELECT CABANG NASMOCO & PILIHAN INTERAKTIF
     // =========================================================================
     function populateBranchDropdown() {
-      const select = document.getElementById("select-cabang");
-      const groupsHtml = NASMOCO_BRANCH_GROUPS.map(group => {
-        const options = group.branches.map(b =>
-          `<option value="${escapeHtml(b.name)}" data-code="${escapeHtml(b.code)}">${escapeHtml(b.name)}</option>`
-        ).join("");
-        return `<optgroup label="Area ${escapeHtml(group.area)}">${options}</optgroup>`;
-      }).join("");
-
-      select.innerHTML = `
-        <option value="">-- Pilih Cabang Nasmoco (23 Cabang Jateng &amp; DIY) --</option>
-        ${groupsHtml}
-        <optgroup label="Lainnya">
-          <option value="__OTHER__" data-code="">Cabang / Outlet Lainnya (Tulis Manual)</option>
-        </optgroup>
-      `;
+      renderBranchChecklist();
     }
 
-    function handleCabangChange() {
-      const select = document.getElementById("select-cabang");
-      const selectedOption = select.options[select.selectedIndex];
-      const customWrap = document.getElementById("custom-cabang-wrap");
-      const kodeInput = document.getElementById("input-kode");
+    function toggleBranchDropdown(forceState) {
+      const nextState = typeof forceState === "boolean" ? forceState : !state.isBranchDropdownOpen;
+      state.isBranchDropdownOpen = nextState;
 
-      hideError("err-cabang");
+      const panel = document.getElementById("branch-dropdown-panel");
+      const chevron = document.getElementById("branch-dropdown-chevron");
+      panel.classList.toggle("hidden", !nextState);
+      chevron.classList.toggle("rotate-180", nextState);
 
-      if (select.value === "__OTHER__") {
-        customWrap.classList.remove("hidden");
-        kodeInput.value = "";
-        setTimeout(() => document.getElementById("input-cabang-lainnya").focus(), 50);
+      if (nextState) {
+        renderBranchChecklist();
+        setTimeout(() => document.getElementById("branch-search-input")?.focus(), 40);
+      }
+    }
+
+    function renderBranchChecklist() {
+      const container = document.getElementById("branch-checklist-container");
+      const query = (document.getElementById("branch-search-input")?.value || "").trim().toLowerCase();
+      const selectedSet = new Set(state.selectedBranches.map(b => b.name));
+
+      let html = "";
+      NASMOCO_BRANCH_GROUPS.forEach(group => {
+        const matched = group.branches.filter(b =>
+          !query ||
+          b.name.toLowerCase().includes(query) ||
+          b.code.toLowerCase().includes(query) ||
+          group.area.toLowerCase().includes(query)
+        );
+        if (matched.length === 0) return;
+
+        html += `
+          <div class="py-1.5">
+            <p class="px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/80">
+              Area ${escapeHtml(group.area)}
+            </p>
+            <div class="divide-y divide-slate-50">
+              ${matched.map(b => {
+                const isChecked = selectedSet.has(b.name);
+                return `
+                  <label class="flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer hover:bg-red-50/40 transition select-none">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <input
+                        type="checkbox"
+                        ${isChecked ? "checked" : ""}
+                        onchange="toggleBranchSelection('${escapeHtml(b.name)}', '${escapeHtml(b.code)}')"
+                        class="w-4 h-4 rounded border-slate-300 text-nasmoco-red focus:ring-nasmoco-red accent-[#C8102E] shrink-0"
+                      />
+                      <span class="text-xs sm:text-sm ${isChecked ? "font-bold text-nasmoco-dark" : "font-medium text-slate-700"} truncate">
+                        ${escapeHtml(b.name)}
+                      </span>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">
+                      ${escapeHtml(b.code)}
+                    </span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!query || "cabang outlet lainnya manual".includes(query)) {
+        html += `
+          <div class="py-1.5">
+            <p class="px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/80">Lainnya</p>
+            <label class="flex items-center gap-2.5 px-3.5 py-2.5 cursor-pointer hover:bg-red-50/40 transition select-none">
+              <input
+                type="checkbox"
+                ${state.hasOtherBranch ? "checked" : ""}
+                onchange="toggleOtherBranch()"
+                class="w-4 h-4 rounded border-slate-300 text-nasmoco-red focus:ring-nasmoco-red accent-[#C8102E] shrink-0"
+              />
+              <span class="text-xs sm:text-sm ${state.hasOtherBranch ? "font-bold text-nasmoco-dark" : "font-medium text-slate-700"}">
+                Cabang / Outlet Lainnya (Tulis Manual)
+              </span>
+            </label>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html || `<p class="p-4 text-center text-xs text-slate-400">Cabang tidak ditemukan.</p>`;
+    }
+
+    function toggleBranchSelection(branchName, branchCode) {
+      const idx = state.selectedBranches.findIndex(b => b.name === branchName);
+      if (idx >= 0) {
+        state.selectedBranches.splice(idx, 1);
       } else {
-        customWrap.classList.add("hidden");
+        state.selectedBranches.push({ name: branchName, code: branchCode });
+      }
+      hideError("err-cabang");
+      syncBranchCodesInput();
+      renderSelectedBranchChips();
+      renderBranchChecklist();
+    }
+
+    function toggleOtherBranch() {
+      state.hasOtherBranch = !state.hasOtherBranch;
+      const customWrap = document.getElementById("custom-cabang-wrap");
+      customWrap.classList.toggle("hidden", !state.hasOtherBranch);
+      hideError("err-cabang");
+      if (!state.hasOtherBranch) {
         hideError("err-cabang-lainnya");
-        const autoCode = selectedOption?.getAttribute("data-code") || "";
-        kodeInput.value = autoCode;
+      } else {
+        setTimeout(() => document.getElementById("input-cabang-lainnya")?.focus(), 50);
+      }
+      renderSelectedBranchChips();
+      renderBranchChecklist();
+    }
+
+    function removeSelectedBranch(event, branchName) {
+      event.stopPropagation();
+      if (branchName === "__OTHER__") {
+        state.hasOtherBranch = false;
+        document.getElementById("custom-cabang-wrap").classList.add("hidden");
+        hideError("err-cabang-lainnya");
+      } else {
+        state.selectedBranches = state.selectedBranches.filter(b => b.name !== branchName);
+      }
+      syncBranchCodesInput();
+      renderSelectedBranchChips();
+      renderBranchChecklist();
+    }
+
+    function clearAllSelectedBranches(event) {
+      if (event) event.stopPropagation();
+      state.selectedBranches = [];
+      state.hasOtherBranch = false;
+      document.getElementById("custom-cabang-wrap").classList.add("hidden");
+      hideError("err-cabang-lainnya");
+      syncBranchCodesInput();
+      renderSelectedBranchChips();
+      renderBranchChecklist();
+    }
+
+    function syncBranchCodesInput() {
+      const kodeInput = document.getElementById("input-kode");
+      kodeInput.value = state.selectedBranches.map(b => b.code).filter(Boolean).join(", ");
+    }
+
+    function renderSelectedBranchChips() {
+      const chipsEl = document.getElementById("selected-branches-chips");
+      const countBadge = document.getElementById("selected-branch-count");
+      const clearBtn = document.getElementById("btn-clear-branches");
+
+      const chips = state.selectedBranches.map(b => ({ key: b.name, label: b.name }));
+      if (state.hasOtherBranch) {
+        const customName = document.getElementById("input-cabang-lainnya")?.value.trim() || "Cabang / Outlet Lainnya";
+        chips.push({ key: "__OTHER__", label: customName });
+      }
+
+      if (chips.length === 0) {
+        chipsEl.innerHTML = `<span class="text-slate-400 font-normal">-- Pilih 1 atau Beberapa Cabang Nasmoco --</span>`;
+        countBadge.classList.add("hidden");
+        clearBtn?.classList.add("hidden");
+      } else {
+        chipsEl.innerHTML = chips.map(c => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-nasmoco-dark text-white text-xs font-semibold shadow-sm">
+            <span>${escapeHtml(c.label)}</span>
+            <button
+              type="button"
+              onclick="removeSelectedBranch(event, '${escapeHtml(c.key)}')"
+              aria-label="Hapus ${escapeHtml(c.label)}"
+              class="w-4 h-4 rounded-full bg-white/15 hover:bg-nasmoco-red text-white flex items-center justify-center text-[11px] leading-none transition"
+            >&times;</button>
+          </span>
+        `).join("");
+
+        countBadge.textContent = chips.length > 1
+          ? `Kolaborasi ${chips.length} Cabang`
+          : `1 Cabang Dipilih`;
+        countBadge.classList.remove("hidden");
+        clearBtn?.classList.remove("hidden");
       }
     }
 
@@ -1249,20 +1474,22 @@ function doPost(e) {
       event.preventDefault();
       if (state.isSubmitting) return;
 
-      const selectCabang = document.getElementById("select-cabang");
       const customCabangVal = document.getElementById("input-cabang-lainnya").value.trim();
-      const cabang = selectCabang.value === "__OTHER__" ? customCabangVal : selectCabang.value;
+      const selectedNames = state.selectedBranches.map(b => b.name);
+      if (state.hasOtherBranch && customCabangVal) {
+        selectedNames.push(customCabangVal);
+      }
+      const cabang = selectedNames.join(", ");
       const kodeCabang = document.getElementById("input-kode").value.trim().toUpperCase() || "-";
       const lokasi = document.getElementById("input-lokasi").value.trim();
       const mapsUrl = normalizeSafeUrl(document.getElementById("input-maps").value.trim());
       const tanggalFinal = document.getElementById("input-tanggal").value;
 
-      let slotWaktu = "";
-      if (state.selectedSlotId === "custom") {
-        slotWaktu = document.getElementById("input-slot-custom").value.trim();
-      } else {
-        slotWaktu = SLOT_CHOICES.find(s => s.id === state.selectedSlotId)?.value || "";
-      }
+      const slotObj = SLOT_CHOICES.find(s => s.id === state.selectedSlotId);
+      const customSlotVal = document.getElementById("input-slot-custom").value.trim();
+      const slotWaktu = state.selectedSlotId === "custom"
+        ? (customSlotVal ? `Slot Khusus (${customSlotVal})` : "")
+        : (slotObj ? slotObj.value : "");
 
       const statusIzin = state.selectedIzin;
       const estSelesaiIzin = statusIzin === "Dalam Proses"
@@ -1287,29 +1514,42 @@ function doPost(e) {
         if (!firstErr) firstErr = focusEl || document.getElementById(errId);
       };
 
-      if (!selectCabang.value) flagErr("err-cabang", selectCabang);
-      if (selectCabang.value === "__OTHER__" && !customCabangVal) flagErr("err-cabang-lainnya", document.getElementById("input-cabang-lainnya"));
+      if (state.selectedBranches.length === 0 && !state.hasOtherBranch) {
+        flagErr("err-cabang", document.getElementById("branch-dropdown-trigger"));
+      }
+      if (state.hasOtherBranch && !customCabangVal) {
+        flagErr("err-cabang-lainnya", document.getElementById("input-cabang-lainnya"));
+      }
       if (!lokasi) flagErr("err-lokasi", document.getElementById("input-lokasi"));
       if (!tanggalFinal) flagErr("err-tanggal", document.getElementById("input-tanggal"));
-      if (!slotWaktu) flagErr("err-slot", document.getElementById("input-slot-custom"));
-      if (statusIzin === "Dalam Proses" && !estSelesaiIzin) flagErr("err-est-izin", document.getElementById("input-est-izin"));
+      if (!slotWaktu) {
+        flagErr("err-slot", state.selectedSlotId === "custom" ? document.getElementById("input-slot-custom") : document.getElementById("slot-options"));
+      }
+      if (!statusIzin) flagErr("err-izin", document.getElementById("izin-options"));
+      if (statusIzin === "Dalam Proses" && !estSelesaiIzin) {
+        flagErr("err-est-izin", document.getElementById("input-est-izin"));
+      }
       if (!nopol) flagErr("err-nopol", document.getElementById("input-nopol"));
+      if (!statusGps) flagErr("err-gps", document.getElementById("select-gps"));
       if (!picTmsNama || !picTmsWa) flagErr("err-pic-tms", document.getElementById("input-pic-tms-nama"));
       if (!picTaNama || !picTaWa) flagErr("err-pic-ta", document.getElementById("input-pic-ta-nama"));
       if (!picIgNama || !picIgWa) flagErr("err-pic-ig", document.getElementById("input-pic-ig-nama"));
 
       if (firstErr) {
         firstErr.scrollIntoView({ behavior: "smooth", block: "center" });
-        showToast("Mohon lengkapi semua kolom wajib terlebih dahulu.", "error");
+        showToast("Mohon lengkapi seluruh kolom wajib yang ditandai merah.", "error");
         return;
       }
 
       const now = new Date();
-      const timestamp = now.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" })
-        + " " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const timestamp = now.toLocaleDateString("id-ID", {
+        day: "2-digit", month: "2-digit", year: "numeric"
+      }) + " " + now.toLocaleTimeString("id-ID", {
+        hour: "2-digit", minute: "2-digit"
+      });
 
-      const payload = {
-        id: "NSM-" + Date.now().toString().slice(-6) + "-" + Math.floor(10 + Math.random() * 90),
+      const newEntry = {
+        id: "POP-" + Date.now().toString().slice(-6) + "-" + Math.floor(10 + Math.random() * 90),
         timestamp,
         cabang,
         kodeCabang,
@@ -1336,91 +1576,98 @@ function doPost(e) {
 
       try {
         if (GOOGLE_SCRIPT_URL) {
-          const res = await fetch(GOOGLE_SCRIPT_URL, {
+          const response = await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
             redirect: "follow",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(newEntry)
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
           try {
-            const resJson = await res.json();
+            const resJson = await response.json();
             if (resJson && resJson.status && resJson.status !== "success") {
-              throw new Error(resJson.message || "Respon Apps Script gagal.");
+              throw new Error(resJson.message || "Gagal menyimpan ke Spreadsheet.");
             }
           } catch (parseErr) {
-            if (!(parseErr instanceof SyntaxError)) throw parseErr;
+            if (!(parseErr instanceof SyntaxError)) {
+              throw parseErr;
+            }
           }
-          showToast("Konfirmasi berhasil tersimpan ke Google Sheets HO!", "success");
+          showToast("Konfirmasi cabang berhasil tersimpan ke Google Sheets!", "success");
         } else {
-          showToast("Konfirmasi tercatat di rekap sesi ini! (Pasang Link GAS untuk simpan permanen)", "success");
+          showToast("Konfirmasi cabang berhasil dicatat!", "success");
         }
 
-        state.submissions.unshift(payload);
-        state.latestSubmission = payload;
+        state.submissions.unshift(newEntry);
+        state.latestSubmission = newEntry;
 
-        renderReceiptCard(payload);
+        const receiptRows = [
+          ["Cabang Nasmoco", `${newEntry.cabang} (${newEntry.kodeCabang})`],
+          ["Lokasi Final", newEntry.lokasi],
+          ["Tanggal & Slot", `${formatDateID(newEntry.tanggalFinal)} • ${newEntry.slotWaktu}`],
+          ["Status Izin", newEntry.statusIzin === "Dalam Proses" ? `Dalam Proses (Est. ${formatDateID(newEntry.estSelesaiIzin)})` : newEntry.statusIzin],
+          ["Unit Hilux Rangga", `${newEntry.nopol} — ${newEntry.statusGps}`],
+          ["PIC TMS", `${newEntry.picTmsNama} (${newEntry.picTmsWa})`],
+          ["PIC TA", `${newEntry.picTaNama} (${newEntry.picTaWa})`],
+          ["Admin IG", `${newEntry.picIgNama} (${newEntry.picIgWa})`]
+        ];
+        if (newEntry.catatan && newEntry.catatan !== "-") {
+          receiptRows.push(["Catatan", newEntry.catatan]);
+        }
+
+        document.getElementById("receipt-details").innerHTML = receiptRows.map(([k, v], idx) => `
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1 ${idx < receiptRows.length - 1 ? "border-b border-slate-200 pb-2" : ""}">
+            <span class="text-slate-500 font-medium">${escapeHtml(k)}</span>
+            <span class="font-semibold text-nasmoco-dark sm:text-right">${escapeHtml(v)}</span>
+          </div>
+        `).join("");
+
         document.getElementById("tms-form").classList.add("hidden");
         document.getElementById("success-card").classList.remove("hidden");
         renderRecap();
         window.scrollTo({ top: 0, behavior: "smooth" });
 
-        if (GOOGLE_SCRIPT_URL) refreshFromGoogleSheet(true);
+        if (GOOGLE_SCRIPT_URL) {
+          refreshFromGoogleSheet(true);
+        }
       } catch (err) {
-        console.error("Gagal mengirim form:", err);
-        showToast("Gagal terhubung ke Google Sheets. Periksa koneksi internet lalu coba lagi.", "error");
+        console.error("Gagal kirim konfirmasi:", err);
+        showToast("Gagal terhubung ke Google Sheets. Periksa koneksi internet Anda lalu coba lagi.", "error");
       } finally {
         state.isSubmitting = false;
         setSubmitLoading(false);
       }
     }
 
-    function setSubmitLoading(loading) {
+    function setSubmitLoading(isLoading) {
       const btn = document.getElementById("btn-submit");
-      btn.disabled = loading;
-      btn.innerHTML = loading
+      if (!btn) return;
+      btn.disabled = isLoading;
+      btn.innerHTML = isLoading
         ? `<span>Mengirim Konfirmasi...</span>`
         : `<span>Kirim Konfirmasi ke HO</span><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>`;
-    }
-
-    function renderReceiptCard(d) {
-      const rows = [
-        ["Cabang Nasmoco", `${d.cabang} (${d.kodeCabang})`],
-        ["Lokasi Final", d.lokasi],
-        ["Tanggal & Slot", `${formatDateID(d.tanggalFinal)} • ${d.slotWaktu}`],
-        ["Status Izin", d.statusIzin === "Dalam Proses" ? `Dalam Proses (Est. ${formatDateID(d.estSelesaiIzin)})` : "Sudah Disetujui"],
-        ["Armada Hilux Rangga", `${d.nopol} • GPS: ${d.statusGps}`],
-        ["PIC TMS", `${d.picTmsNama} (${d.picTmsWa})`],
-        ["PIC TA", `${d.picTaNama} (${d.picTaWa})`],
-        ["Admin IG", `${d.picIgNama} (${d.picIgWa})`],
-        ...(d.catatan && d.catatan !== "-" ? [["Catatan", d.catatan]] : [])
-      ];
-      document.getElementById("receipt-details").innerHTML = rows.map(([label, val]) => `
-        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-slate-200/70 last:border-0 pb-2 last:pb-0">
-          <span class="text-slate-500 shrink-0">${escapeHtml(label)}</span>
-          <span class="font-semibold text-nasmoco-dark sm:text-right">${escapeHtml(val)}</span>
-        </div>
-      `).join("");
     }
 
     function copyLatestReceiptWA() {
       const d = state.latestSubmission;
       if (!d) return;
       const lines = [
-        `*KONFIRMASI POP-UP EVENT TMS NASMOCO*`,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `• *Cabang:* ${d.cabang} (${d.kodeCabang})`,
-        `• *Lokasi Final:* ${d.lokasi}${d.mapsUrl ? `\n  Maps: ${d.mapsUrl}` : ""}`,
-        `• *Tanggal Final:* ${formatDateID(d.tanggalFinal)}`,
-        `• *Slot Waktu:* ${d.slotWaktu}`,
-        `• *Status Izin:* ${d.statusIzin}${d.statusIzin === "Dalam Proses" ? ` (Est. ${formatDateID(d.estSelesaiIzin)})` : ""}`,
-        `• *Hilux Rangga TMS:* ${d.nopol} | GPS: ${d.statusGps}${d.gpsNote !== "-" ? ` (${d.gpsNote})` : ""}`,
-        `• *PIC TMS:* ${d.picTmsNama} (${d.picTmsWa})`,
-        `• *PIC TA:* ${d.picTaNama} (${d.picTaWa})`,
-        `• *Admin IG:* ${d.picIgNama} (${d.picIgWa})`,
-        d.catatan !== "-" ? `• *Catatan:* ${d.catatan}` : null
+        `*KONFIRMASI POP-UP EVENT TMS — NASMOCO*`,
+        `• Cabang: *${d.cabang}* (${d.kodeCabang})`,
+        `• Lokasi Final: ${d.lokasi}`,
+        d.mapsUrl ? `• Maps: ${d.mapsUrl}` : null,
+        `• Tanggal Final: *${formatDateID(d.tanggalFinal)}*`,
+        `• Slot Waktu: ${d.slotWaktu}`,
+        `• Status Izin: ${d.statusIzin}${d.statusIzin === "Dalam Proses" ? ` (Est. ${formatDateID(d.estSelesaiIzin)})` : ""}`,
+        `• Unit Hilux Rangga: *${d.nopol}* (${d.statusGps})`,
+        `• PIC TMS: ${d.picTmsNama} (${d.picTmsWa})`,
+        `• PIC TA: ${d.picTaNama} (${d.picTaWa})`,
+        `• Admin IG: ${d.picIgNama} (${d.picIgWa})`,
+        d.catatan && d.catatan !== "-" ? `• Catatan: ${d.catatan}` : null
       ].filter(Boolean);
-      copyTextToClipboard(lines.join("\n"), "Format laporan WA berhasil disalin!");
+      copyTextToClipboard(lines.join("\n"), "Format laporan WA ke HO berhasil disalin!");
     }
 
     function resetForm() {
@@ -1433,6 +1680,13 @@ function doPost(e) {
 
       document.getElementById("input-tanggal").value = "2026-12-12";
       document.getElementById("custom-cabang-wrap").classList.add("hidden");
+      document.getElementById("branch-search-input").value = "";
+      state.selectedBranches = [];
+      state.hasOtherBranch = false;
+      toggleBranchDropdown(false);
+      renderSelectedBranchChips();
+      renderBranchChecklist();
+
       state.selectedSlotId = "pagi";
       state.selectedIzin = "Sudah Disetujui";
       renderSlotChoices();
@@ -1568,11 +1822,22 @@ function doPost(e) {
     // =========================================================================
     // RENDER DASHBOARD REKAP HO & TRACKER 23 CABANG
     // =========================================================================
+    function extractBranchNames(cabangStr) {
+      return String(cabangStr || "")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
     function renderRecap() {
       const items = state.submissions;
       document.getElementById("nav-count-badge").textContent = items.length;
 
-      const reportedSet = new Set(items.map(i => (i.cabang || "").trim().toLowerCase()));
+      const reportedSet = new Set();
+      items.forEach(i => {
+        extractBranchNames(i.cabang).forEach(name => reportedSet.add(name.toLowerCase()));
+      });
+
       let officialReported = 0;
       ALL_OFFICIAL_BRANCHES.forEach(b => {
         if (reportedSet.has(b.name.toLowerCase())) officialReported++;
@@ -1632,11 +1897,21 @@ function doPost(e) {
       } else {
         tbody.innerHTML = filtered.map(d => {
           const safeMapUrl = normalizeSafeUrl(d.mapsUrl);
+          const branchList = extractBranchNames(d.cabang);
+          const branchesHtml = branchList.length > 1
+            ? `<div class="space-y-1">
+                 <span class="inline-block px-2 py-0.5 rounded-md bg-red-50 text-nasmoco-red border border-red-200 text-[10px] font-bold">
+                   Kolaborasi ${branchList.length} Cabang
+                 </span>
+                 ${branchList.map(b => `<p class="font-bold text-nasmoco-dark leading-snug">• ${escapeHtml(b)}</p>`).join("")}
+               </div>`
+            : `<p class="font-bold text-nasmoco-dark">${escapeHtml(d.cabang)}</p>`;
+
           return `
             <tr class="hover:bg-slate-50/80 transition align-top">
               <td class="py-3.5 px-4">
-                <p class="font-bold text-nasmoco-dark">${escapeHtml(d.cabang)}</p>
-                <p class="text-[11px] text-slate-500">Kode: ${escapeHtml(d.kodeCabang)}</p>
+                ${branchesHtml}
+                <p class="text-[11px] text-slate-500 mt-1">Kode: ${escapeHtml(d.kodeCabang)}</p>
                 <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(d.timestamp)}</p>
               </td>
               <td class="py-3.5 px-4 max-w-[240px]">
@@ -1754,7 +2029,10 @@ function doPost(e) {
     }
 
     function copyPendingReminderWA() {
-      const reportedSet = new Set(state.submissions.map(i => (i.cabang || "").trim().toLowerCase()));
+      const reportedSet = new Set();
+      state.submissions.forEach(i => {
+        extractBranchNames(i.cabang).forEach(name => reportedSet.add(name.toLowerCase()));
+      });
       const pending = ALL_OFFICIAL_BRANCHES.filter(b => !reportedSet.has(b.name.toLowerCase()));
 
       if (pending.length === 0) {
